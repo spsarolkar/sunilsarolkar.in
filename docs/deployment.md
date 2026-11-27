@@ -80,3 +80,13 @@ checks, two tests inspect the actual prerender manifest and HTML. Keep literal
 ISL and telemetry paths out of the generic route's generateStaticParams: duplicate
 generation overwrote their dedicated output in the production build. Validate the
 Cloudflare HTML output as well as the Next preview, then check live content.
+
+## Coordinated sign-language dataset refresh
+
+Generate the count snapshot once using `bin/generate_sign_language_dataset.py`
+in `spsarolkar.github.io`. Copy the same JSON bytes to that site's
+`_data/sign_language_dataset.json` and this site's
+`public/projects/ISL/sign_language_dataset.json`. Build and release both sites
+in the same update, then compare the pinned dataset revision and split counts
+on both live pages. The earlier demo CSV and frame preview document the
+original web experiment.

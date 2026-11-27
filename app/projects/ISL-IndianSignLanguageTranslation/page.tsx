@@ -20,7 +20,7 @@ export default function ISL() {
       <Header eyebrow="Earlier web experiment / Computer vision" title="From movement to meaning." subtitle="An exploration of Indian Sign Language through video, pose estimation, and sequence models. This page documents the earlier OpenPose-based web demo."/>
       <aside className="note-panel">The project now also explores on-device learning with Swift, Vision and MLX. <a className="underline" href="https://github.com/spsarolkar/SignLanguageTranslate" target="_blank" rel="noopener noreferrer">Explore the current iPad project ↗</a></aside>
       <nav className="section-nav" aria-label="On this page">
-        <a href="#problem">The question</a><a href="#approach">Pipeline</a><a href="#model">Keypoints</a><a href="#dataset">Dataset</a><a href="#visuals">Visualisations</a><a href="#videos">Video preview</a>
+        <a href="#problem">The question</a><a href="#approach">Pipeline</a><a href="#model">Keypoints</a><a href="#dataset">Dataset</a><a href="#visuals">Aligned v2 counts</a><a href="#videos">Video preview</a>
       </nav>
 
       <section id="problem" className="content-section">
@@ -39,10 +39,14 @@ export default function ISL() {
       </section>
       <section id="dataset" className="content-section">
         <h2>The INCLUDE dataset</h2>
-        <p className="prose-copy">The earlier demo uses INCLUDE videos of ISL signs recorded by deaf students from St. Louis School for the Deaf, Adyar, Chennai. These are the dataset characteristics documented for that demo.</p>
-        <div className="demo-scroll"><table className="demo-table"><caption className="sr-only">Dataset characteristics documented in the original demo</caption><thead><tr><th scope="col">Characteristic</th><th scope="col">Details</th></tr></thead><tbody>{datasetDetails.map(([name, value]) => <tr key={name}><td>{name}</td><td>{value}</td></tr>)}</tbody></table></div>
+        <p className="prose-copy">The earlier demo uses INCLUDE videos of ISL signs recorded by deaf students from St. Louis School for the Deaf, Adyar, Chennai. The aligned v2 counts below describe the release shared with the iPad project.</p>
+        <details className="analysis-next expression-explorer">
+          <summary>Original web demo dataset notes</summary>
+          <div className="demo-scroll"><table className="demo-table"><caption className="sr-only">Dataset characteristics documented in the original demo</caption><thead><tr><th scope="col">Characteristic</th><th scope="col">Details</th></tr></thead><tbody>{datasetDetails.map(([name, value]) => <tr key={name}><td>{name}</td><td>{value}</td></tr>)}</tbody></table></div>
+          <p className="prose-copy mt-4"><a href="/projects/ISL/expression_counts.csv" download>Download the historical expression-count CSV ↓</a></p>
+        </details>
       </section>
-      <section id="visuals" className="content-section"><h2>Exploring the data</h2><ExpressionsPlot /></section>
-      <section id="videos" className="content-section"><h2>Video & frame preview</h2><p className="prose-copy mb-6">Choose a category and expression to inspect a clip and its extracted frames.</p><LoadTestVideoData /></section>
+      <section id="visuals" className="content-section"><h2>Aligned v2 dataset counts</h2><ExpressionsPlot /></section>
+      <section id="videos" className="content-section"><h2>Video & frame preview</h2><p className="prose-copy mb-6">Browse sample clips and extracted frames from the original web demo. The aligned v2 test set is available through the <a href="#visuals" className="underline">dataset release above</a>.</p><LoadTestVideoData /></section>
     </article>);
 }
