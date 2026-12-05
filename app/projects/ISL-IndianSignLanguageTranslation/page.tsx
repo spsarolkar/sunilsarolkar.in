@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import ThreeModels from "./components/three-models";
 import Link from "next/link";
 import Header from "../../header";
 import OpenposeKeypoints from "./components/OpenposeKeypoints";
@@ -14,26 +15,28 @@ const datasetDetails = [
     ["Frame rate", "25 fps"], ["Resolution", "1920×1080"],
 ];
 export default function ISL() {
+    const [historyOpen, setHistoryOpen] = useState(false);
     const [keypointModel, setKeypointModel] = useState("Openpose");
     return (<article className="wrap lab-page demo-page">
       <Link href="/projects" className="back-link">← All projects</Link>
-      <Header eyebrow="Earlier web experiment / Computer vision" title="From movement to meaning." subtitle="An exploration of Indian Sign Language through video, pose estimation, and sequence models. This page documents the earlier OpenPose-based web demo."/>
+      <Header eyebrow="Computer vision / Indian Sign Language" title="Recognizing Indian Sign Language." subtitle="A comparison of three models trained to recognize isolated signs from recorded body and hand movements."/>
       <aside className="note-panel">The project now also explores on-device learning with Swift, Vision and MLX. <a className="underline" href="https://github.com/spsarolkar/SignLanguageTranslate" target="_blank" rel="noopener noreferrer">Explore the current iPad project ↗</a></aside>
       <nav className="section-nav" aria-label="On this page">
-        <a href="#problem">The question</a><a href="#approach">Pipeline</a><a href="#model">Keypoints</a><a href="#dataset">Dataset</a><a href="#visuals">Aligned v2 counts</a><a href="#videos">Video preview</a>
+        <a href="#corrected-models">Model comparison</a><a href="#problem">The question</a><a href="#approach">Pipeline</a><a href="#model">Keypoints</a><a href="#dataset">Dataset</a><a href="#visuals">Aligned v2 counts</a><a href="#videos">Video preview</a>
       </nav>
 
+      <ThreeModels />
       <section id="problem" className="content-section">
         <h2>The question</h2>
         <p className="prose-copy">Indian Sign Language (ISL) is a crucial mode of communication for people with speaking and hearing impairments. Unlike American or British Sign Language, ISL has limited technological support. This project explores how computer vision and sequence models might help bridge that gap.</p>
       </section>
       <section id="approach" className="content-section">
-        <h2>A look inside the pipeline</h2>
+        <h2>Earlier OpenPose pipeline</h2>
         <p className="prose-copy mb-6">From video frames to landmarks, features, and classification. This is an illustrative animation: the displayed class probabilities are simulated, not model predictions.</p>
         <div className="demo-scroll" tabIndex={0} role="region" aria-label="Illustrative sign-language pipeline, scroll horizontally on small screens"><AnimatedSignLanguagePipeline /></div>
       </section>
       <section id="model" className="content-section">
-        <h2>Making movement visible</h2>
+        <h2>Earlier keypoint visualizations</h2>
         <div className="max-w-xs mb-6"><label className="demo-label" htmlFor="keypoint-model">Keypoint model</label><select id="keypoint-model" value={keypointModel} onChange={(event) => setKeypointModel(event.target.value)}><option value="Openpose">OpenPose</option><option value="Blazepose">BlazePose</option></select></div>
         <div className="demo-surface demo-scroll">{keypointModel === "Openpose" ? <OpenposeKeypoints /> : <BlazeposeKeypoints />}</div>
       </section>
@@ -47,6 +50,10 @@ export default function ISL() {
         </details>
       </section>
       <section id="visuals" className="content-section"><h2>Aligned v2 dataset counts</h2><ExpressionsPlot /></section>
-      <section id="videos" className="content-section"><h2>Video & frame preview</h2><p className="prose-copy mb-6">Browse sample clips and extracted frames from the original web demo. The aligned v2 test set is available through the <a href="#visuals" className="underline">dataset release above</a>.</p><LoadTestVideoData /></section>
+      <section id="videos" className="content-section"><h2>Video & frame preview</h2><p className="prose-copy mb-6">Browse sample clips and extracted frames from the original web demo. The aligned v2 test set is available through the <a href="#visuals" className="underline">dataset release above</a>.</p>
+        <details onToggle={(event) => setHistoryOpen(event.currentTarget.open)}><summary>Browse the historical video catalog</summary>
+          {historyOpen && <LoadTestVideoData />}
+        </details>
+      </section>
     </article>);
 }
